@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karachi Games</title>
+<meta name="claude:search" content="Karachi Games: a dark purple and neon-red gaming discovery website. Browse a featured banner and a trending games grid, or sign in as Admin to upload new games with a name, cover picture and details that instantly appear on the public page. Resembles a Steam-style game store with a connected developer dashboard.">
+<style>
+:root{
+  --bg:#180a1d; --panel:#140710; --card1:#2a1130; --card2:#20101f;
+  --border:#3a1c35; --text:#f3e9ee; --muted:#a9879a; --accent:#ff2e63; --accent2:#ff5e7e;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="light"]){ }}
+:root[data-theme="dark"]{ }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg); color:var(--text); font-family:'Segoe UI',Inter,system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+a{color:var(--accent2);text-decoration:none}
+.app{display:flex;min-height:100vh}
+nav{width:220px;flex-shrink:0;background:var(--panel);padding:28px 16px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--border);position:sticky;top:0;height:100vh}
+.brand{font-size:20px;font-weight:700;color:#fff;padding:0 10px 24px}
+.brand span{color:var(--accent)}
+.navitem{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;color:var(--muted);font-size:14px;cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit}
+.navitem.active{background:var(--accent);color:#fff}
+main{flex:1;padding:28px 32px;max-width:1100px;overflow-x:auto}
+.card{background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--border);border-radius:16px}
+.pill{display:inline-block;background:#3a1430;color:#ffb7c5;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;margin-top:6px}
+h1{margin:0 0 20px;font-size:22px;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.gcard{padding:14px}
+.gcard img{width:100%;height:120px;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#2a1030}
+.gname{font-size:14px;font-weight:600;color:#fff}
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero{position:relative;height:280px;padding:36px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;margin-bottom:26px;animation:heroIn .7s ease-out both}
+@media (prefers-reduced-motion:reduce){.hero{animation:none}}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero *:not(img){position:relative;z-index:1}
+.hero h2{margin:0 0 8px;font-size:32px;color:#fff}
+.hero p{margin:0 0 16px;max-width:480px;color:#d8c2cd;font-size:14px}
+button.btn{background:var(--accent);color:#fff;border:none;padding:11px 22px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+button.btn:hover{filter:brightness(1.1)}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+input,textarea{width:100%;background:#241129;border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;margin-bottom:16px;font-family:inherit}
+.loginbox{max-width:360px;margin:60px auto;padding:34px}
+.msg{font-size:13px;margin:-8px 0 14px;color:#ff9fb3}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--card1);border:1px solid var(--accent);color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(8px);transition:.3s;z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.stat{padding:16px}
+.stat b{display:block;font-size:22px;color:#fff;margin-top:4px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;font-size:13px}
+th{color:var(--muted);border-bottom:1px solid var(--border)}
+td{border-bottom:1px solid #2a1322;color:#e8d8df}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav>
+    <div class="brand">Karachi<span>Games</span></div>
+    <button class="navitem" id="navHome">Discover</button>
+    <div style="flex:1"></div>
+    <button class="navitem" id="navAdmin">🔒 Admin</button>
+  </nav>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let games = [];
+let isAdmin = false;
+let view = "home";
+const DEMO_USER = "admin", DEMO_PASS = "admin123";
+
+function loadGames(){
+  try{
+    const raw = localStorage.getItem("kg_games");
+    games = raw ? JSON.parse(raw) : defaultGames();
+  }catch(e){ games = defaultGames(); }
+}
+function saveGames(){
+  try{ localStorage.setItem("kg_games", JSON.stringify(games)); }catch(e){}
+}
+function defaultGames(){
+  return [
+    {name:"Apex Legends Season IX", tag:"Battle Royale", img:""},
+    {name:"Overwatch: Strategic Ops", tag:"Shooter", img:""},
+    {name:"Marvel Rivals", tag:"Multiplayer", img:""},
+    {name:"Street Fighter Four", tag:"Fighting", img:""}
+  ];
+}
+function loadSession(){
+  try{ isAdmin = localStorage.getItem("kg_admin") === "1"; }catch(e){ isAdmin = false; }
+}
+function setAdmin(v){
+  isAdmin = v;
+  try{ localStorage.setItem("kg_admin", v ? "1":"0"); }catch(e){}
+}
+function toast(text){
+  const t = document.getElementById("toast");
+  t.textContent = text; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2200);
+}
+function placeholder(){
+  return "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120"><rect width="200" height="120" fill="#2a1030"/></svg>');
+}
+
+function renderHome(){
+  document.getElementById("navHome").classList.add("active");
+  document.getElementById("navAdmin").classList.remove("active");
+  const hero = games[0] || {};
+  let html = `
+    <div class="hero card">
+      <img src="${hero.img || placeholder()}" alt="">
+      <span class="pill" style="width:fit-content">Featured</span>
+      <h2>${esc(hero.name || "No games yet")}</h2>
+      <p>${hero.tag ? "Genre: "+esc(hero.tag) : "Sign in as Admin to publish your first game."}</p>
+    </div>
+    <h1>Trending on Karachi Games</h1>
+    <div class="grid">`;
+  games.forEach(g=>{
+    html += `<div class="card gcard">
+      <img src="${g.img || placeholder()}" alt="${esc(g.name)} cover">
+      <div class="gname">${esc(g.name)}</div>
+      <span class="pill">${esc(g.tag || "Game")}</span>
+    </div>`;
+  });
+  html += `</div>`;
+  document.getElementById("main").innerHTML = html;
+}
+
+function renderLogin(msg){
+  document.getElementById("navHome").classList.remove("active");
+  document.getElementById("navAdmin").classList.add("active");
+  document.getElementById("main").innerHTML = `
+    <div class="card loginbox">
+      <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:4px">Developer Studio</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:22px">Sign in to manage your games</div>
+      ${msg ? `<div class="msg">${esc(msg)}</div>` : ""}
+      <label>Username</label>
+      <input id="loginUser" placeholder="Enter username">
+      <label>Password</label>
+      <input id="loginPass" type="password" placeholder="Enter password">
+      <button class="btn" style="width:100%" id="loginBtn">Sign In</button>
+      <div style="font-size:11px;color:#8a7684;margin-top:16px;text-align:center">Demo access — username <b>admin</b>, password <b>admin123</b>.</div>
+    </div>`;
+  document.getElementById("loginBtn").onclick = ()=>{
+    const u = document.getElementById("loginUser").value.trim();
+    const p = document.getElementById("loginPass").value;
+    if(u === DEMO_USER && p === DEMO_PASS){ setAdmin(true); renderAdmin(); }
+    else renderLogin("Incorrect username or password.");
+  };
+}
+
+function renderAdmin(){
+  document.getElementById("navHome").classList.remove("active");
+  document.getElementById("navAdmin").classList.add("active");
+  document.getElementById("main").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h1 style="margin:0">Developer Dashboard</h1>
+      <button class="navitem" id="logoutBtn" style="width:auto;background:var(--card1);border:1px solid var(--border)">Log out</button>
+    </div>
+    <div class="stats">
+      <div class="card stat"><div style="font-size:12px;color:var(--muted)">Published Games</div><b>${games.length}</b></div>
+      <div class="card stat"><div style="font-size:12px;color:var(--muted)">Total Downloads</div><b>184.2K</b></div>
+      <div class="card stat"><div style="font-size:12px;color:var(--muted)">Active Players</div><b>42.9K</b></div>
+    </div>
+    <div class="card" style="padding:24px;margin-bottom:20px">
+      <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:16px">Upload New Game</div>
+      <label>Game Name</label>
+      <input id="gName" placeholder="e.g. Shadow Protocol: Awakening">
+      <label>Game Picture</label>
+      <input id="gPic" type="file" accept="image/*">
+      <label>Game Details / Genre tag</label>
+      <textarea id="gTag" style="height:70px" placeholder="e.g. Open World Action"></textarea>
+      <button class="btn" id="publishBtn">Publish Game</button>
+    </div>
+    <div class="card" style="padding:20px">
+      <div style="font-size:16px;font-weight:700;color:#fff;margin-bottom:12px">Your Games</div>
+      <table><tr><th>Game</th><th>Tag</th><th></th></tr>
+      ${games.map((g,i)=>`<tr><td>${esc(g.name)}</td><td>${esc(g.tag||"")}</td><td><a href="#" data-i="${i}" class="delLink">Remove</a></td></tr>`).join("")}
+      </table>
+    </div>`;
+  document.getElementById("logoutBtn").onclick = ()=>{ setAdmin(false); renderLogin(); };
+  document.getElementById("publishBtn").onclick = ()=>{
+    const name = document.getElementById("gName").value.trim();
+    const tag = document.getElementById("gTag").value.trim();
+    const file = document.getElementById("gPic").files[0];
+    if(!name){ toast("Please enter a game name."); return; }
+    const addGame = (imgData)=>{
+      games.unshift({name, tag, img: imgData || ""});
+      saveGames();
+      toast("Game published — now live on Discover!");
+      renderAdmin();
+    };
+    if(file){
+      const reader = new FileReader();
+      reader.onload = ()=>addGame(reader.result);
+      reader.readAsDataURL(file);
+    } else addGame("");
+  };
+  document.querySelectorAll(".delLink").forEach(el=>{
+    el.onclick = (e)=>{
+      e.preventDefault();
+      games.splice(Number(el.dataset.i),1);
+      saveGames();
+      renderAdmin();
+    };
+  });
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+document.getElementById("navHome").onclick = ()=>{ view="home"; renderHome(); };
+document.getElementById("navAdmin").onclick = ()=>{
+  view="admin";
+  if(isAdmin) renderAdmin(); else renderLogin();
+};
+
+loadGames();
+loadSession();
+renderHome();
+</script>
+</body>
+</html>

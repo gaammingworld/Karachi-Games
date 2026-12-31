@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Karachi Games — Admin Login</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#140710;font-family:'Space Grotesk',Inter,system-ui,sans-serif;color:#f3e9ee}
+.card{background:linear-gradient(180deg,#2a1130,#20101f);border:1px solid #3a1c35;border-radius:16px}
+label{font-size:12px;color:#a9879a;display:block;margin-bottom:6px}
+input{width:100%;box-sizing:border-box;background:#241129;border:1px solid #3a1c35;border-radius:10px;padding:11px 14px;color:#f3e9ee;font-size:14px;margin-bottom:16px}
+</style>
+</helmet>
+<div style="width:480px;height:560px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:20px">
+  <div class="card" style="width:100%;padding:36px">
+    <div style="font-size:18px;font-weight:700;color:#fff;margin-bottom:4px">Karachi<span style="color:#ff2e63">Games</span></div>
+    <div style="font-size:13px;color:#a9879a;margin-bottom:26px">Developer Studio sign-in</div>
+    <label>Username</label>
+    <input placeholder="Enter username">
+    <label>Password</label>
+    <input placeholder="Enter password" type="password">
+    <button style="width:100%;background:#ff2e63;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;margin-top:6px">Sign In</button>
+    <div style="font-size:11px;color:#8a7684;margin-top:16px;text-align:center">Demo access only — real authentication isn't wired up yet.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

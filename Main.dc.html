@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Karachi Games — Discover</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#180a1d;font-family:'Space Grotesk',Inter,system-ui,sans-serif;color:#f3e9ee}
+a{color:#ff5e7e;text-decoration:none}
+a:hover{color:#ff2e63}
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hero-anim{animation:heroIn .7s ease-out both}
+@media (prefers-reduced-motion: reduce){.hero-anim{animation:none}}
+.card{background:linear-gradient(180deg,#2a1130,#20101f);border:1px solid #3a1c35;border-radius:16px}
+.pill{background:#3a1430;color:#ffb7c5;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;letter-spacing:.02em}
+.navitem{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;color:#cbb2bf;font-size:14px}
+.navitem.active{background:#ff2e63;color:#fff}
+</style>
+</helmet>
+<div style="width:1360px;min-height:900px;box-sizing:border-box;display:flex">
+
+  <nav style="width:220px;flex-shrink:0;background:#140710;padding:28px 16px;display:flex;flex-direction:column;gap:6px;border-right:1px solid #2a1322">
+    <div style="font-size:20px;font-weight:700;color:#fff;padding:0 10px 24px">Karachi<span style="color:#ff2e63">Games</span></div>
+    <div class="navitem active">Discover</div>
+    <div class="navitem">My Library</div>
+    <div class="navitem">Wishlist</div>
+    <div class="navitem">Friends</div>
+    <div style="flex:1"></div>
+    <div class="navitem">Developer Studio</div>
+    <div class="navitem" style="background:#241129;border:1px solid #3a1c35;color:#ffb7c5">🔒 Admin</div>
+  </nav>
+
+  <main style="flex:1;padding:32px 36px;display:flex;flex-direction:column;gap:28px">
+
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <input placeholder="Search games, studios, tags..." style="width:420px;background:#241129;border:1px solid #3a1c35;border-radius:10px;padding:11px 16px;color:#f3e9ee;font-size:14px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="width:38px;height:38px;border-radius:50%;background:#3a1430;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">AR</div>
+        <span style="font-size:14px;color:#cbb2bf">Alex Ryan</span>
+      </div>
+    </div>
+
+    <div class="card hero-anim" style="position:relative;height:300px;padding:40px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden">
+      <div data-picture-slot="cover" style="position:absolute;inset:0;background:linear-gradient(120deg,#3a0f2e,#1c0a1f 70%)"></div>
+      <span class="pill" style="position:relative;top:28px;left:28px">Featured</span>
+      <h1 style="position:relative;margin:0 0 10px;font-size:40px;color:#fff;max-width:560px">Shadow Protocol: Awakening</h1>
+      <p style="position:relative;margin:0 0 20px;max-width:480px;color:#d8c2cd;font-size:14px;line-height:1.5">An original open-world thriller from an independent Karachi studio. Wishlist now to get notified at launch.</p>
+      <button style="position:relative;width:fit-content;background:#ff2e63;color:#fff;border:none;padding:12px 28px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">Wishlist Now</button>
+    </div>
+
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2 style="margin:0;font-size:18px;color:#fff">Trending on Karachi Games</h2>
+        <a href="#" style="font-size:13px">See all</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+
+        <div class="card" style="padding:14px">
+          <div style="height:120px;border-radius:10px;background:linear-gradient(135deg,#5a1a3a,#2a1030);margin-bottom:12px"></div>
+          <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:6px">Apex Legends Season IX</div>
+          <span class="pill">Battle Royale</span>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <div style="height:120px;border-radius:10px;background:linear-gradient(135deg,#3a1a5a,#10101f);margin-bottom:12px"></div>
+          <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:6px">Overwatch: Strategic Ops</div>
+          <span class="pill">Shooter</span>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <div style="height:120px;border-radius:10px;background:linear-gradient(135deg,#8a1030,#2a1020);margin-bottom:12px"></div>
+          <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:6px">Marvel Rivals</div>
+          <span class="pill">Multiplayer</span>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <div style="height:120px;border-radius:10px;background:linear-gradient(135deg,#2a2a5a,#101020);margin-bottom:12px"></div>
+          <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:6px">Street Fighter Four</div>
+          <span class="pill">Fighting</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card" style="padding:20px">
+      <h2 style="margin:0 0 14px;font-size:16px;color:#fff">In Your Library</h2>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:44px;height:44px;border-radius:8px;background:#3a1430;flex-shrink:0"></div>
+          <div style="flex:1"><div style="font-size:14px;color:#fff">Clash of Clan Emulator</div><span class="pill">Strategy</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:44px;height:44px;border-radius:8px;background:#1a3a3a;flex-shrink:0"></div>
+          <div style="flex:1"><div style="font-size:14px;color:#fff">NFS Hot Pursuit</div><span class="pill">Racing</span></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

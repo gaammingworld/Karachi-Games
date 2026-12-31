@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Karachi Games — Developer Dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#180a1d;font-family:'Space Grotesk',Inter,system-ui,sans-serif;color:#f3e9ee}
+.card{background:linear-gradient(180deg,#2a1130,#20101f);border:1px solid #3a1c35;border-radius:16px}
+.pill{background:#3a1430;color:#ffb7c5;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600}
+.navitem{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;color:#cbb2bf;font-size:14px}
+.navitem.active{background:#ff2e63;color:#fff}
+th,td{text-align:left;padding:12px 10px;font-size:13px}
+th{color:#a9879a;font-weight:600;border-bottom:1px solid #3a1c35}
+td{border-bottom:1px solid #2a1322;color:#e8d8df}
+</style>
+</helmet>
+<div style="width:1360px;min-height:900px;box-sizing:border-box;display:flex">
+
+  <nav style="width:220px;flex-shrink:0;background:#140710;padding:28px 16px;display:flex;flex-direction:column;gap:6px;border-right:1px solid #2a1322">
+    <div style="font-size:20px;font-weight:700;color:#fff;padding:0 10px 24px">Karachi<span style="color:#ff2e63">Games</span></div>
+    <div class="navitem">Discover</div>
+    <div class="navitem active">Developer Studio</div>
+    <div class="navitem">My Games</div>
+    <div class="navitem">Analytics</div>
+    <div class="navitem">Payouts</div>
+    <div style="flex:1"></div>
+    <div class="navitem">Settings</div>
+  </nav>
+
+  <main style="flex:1;padding:32px 36px;display:flex;flex-direction:column;gap:24px">
+
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h1 style="margin:0;font-size:24px;color:#fff">Developer Dashboard</h1>
+      <button style="background:#ff2e63;color:#fff;border:none;padding:11px 22px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer">+ Upload New Game</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+      <div class="card" style="padding:18px"><div style="font-size:12px;color:#a9879a">Published Games</div><div style="font-size:26px;font-weight:700;color:#fff;margin-top:6px">7</div></div>
+      <div class="card" style="padding:18px"><div style="font-size:12px;color:#a9879a">Total Downloads</div><div style="font-size:26px;font-weight:700;color:#fff;margin-top:6px">184.2K</div></div>
+      <div class="card" style="padding:18px"><div style="font-size:12px;color:#a9879a">Active Players</div><div style="font-size:26px;font-weight:700;color:#fff;margin-top:6px">42.9K</div></div>
+      <div class="card" style="padding:18px"><div style="font-size:12px;color:#a9879a">Revenue (MTD)</div><div style="font-size:26px;font-weight:700;color:#ff6c8c;margin-top:6px">$6,340</div></div>
+    </div>
+
+    <div class="card" style="padding:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h2 style="margin:0;font-size:16px;color:#fff">Your Games</h2>
+        <span class="pill">7 total</span>
+      </div>
+      <table style="width:100%;border-collapse:collapse">
+        <tr><th>Game</th><th>Status</th><th>Downloads</th><th>Rating</th><th></th></tr>
+        <tr><td>Shadow Protocol: Awakening</td><td><span class="pill" style="background:#2a3a1a;color:#b8ff9a">Live</span></td><td>58,210</td><td>4.6</td><td><a href="#">Manage</a></td></tr>
+        <tr><td>Ghost of Tsushim Mini</td><td><span class="pill" style="background:#2a3a1a;color:#b8ff9a">Live</span></td><td>41,004</td><td>4.3</td><td><a href="#">Manage</a></td></tr>
+        <tr><td>Clash of Clan Emulator</td><td><span class="pill" style="background:#3a2e14;color:#ffd98a">In Review</span></td><td>—</td><td>—</td><td><a href="#">Manage</a></td></tr>
+        <tr><td>NFS Hot Pursuit Remix</td><td><span class="pill" style="background:#2a3a1a;color:#b8ff9a">Live</span></td><td>29,512</td><td>4.1</td><td><a href="#">Manage</a></td></tr>
+        <tr><td>Street Fighter Four</td><td><span class="pill">Draft</span></td><td>—</td><td>—</td><td><a href="#">Manage</a></td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="padding:20px">
+      <h2 style="margin:0 0 14px;font-size:16px;color:#fff">Recent Activity</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#cbb2bf">
+        <div>Shadow Protocol: Awakening passed content review — now live.</div>
+        <div>New screenshot set uploaded to Ghost of Tsushim Mini.</div>
+        <div>Clash of Clan Emulator submitted for review.</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
